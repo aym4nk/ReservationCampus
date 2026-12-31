@@ -1,0 +1,14 @@
+@startuml
+actor Gestionnaire
+participant Interface
+participant Repository
+database MySQL
+Gestionnaire -> Interface : Confirmer la demande B
+Interface -> Repository : change(B, CONFIRMEE)
+Repository -> MySQL : Verrouiller la ressource
+Repository -> MySQL : Chercher un chevauchement
+MySQL --> Repository : Réservation A confirmée
+Repository -> MySQL : Rollback
+Repository --> Interface : Conflit horaire
+Interface --> Gestionnaire : Afficher le conflit
+@enduml

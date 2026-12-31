@@ -1,0 +1,7 @@
+target/
+*.log
+.idea/
+.env
+.env.*
+!.env.example
+src/main/resources/db-local.properties

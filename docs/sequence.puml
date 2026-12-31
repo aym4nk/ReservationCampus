@@ -1,0 +1,19 @@
+@startuml
+actor Gestionnaire
+participant Interface
+participant Repository
+database MySQL
+Gestionnaire -> Interface : Approuver demande
+Interface -> Repository : change(utilisateur, demande, CONFIRMEE)
+Repository -> MySQL : Début transaction et lecture du rôle
+Repository -> MySQL : Verrouiller demande puis ressource
+Repository -> MySQL : Vérifier conflits et règles
+alt Aucun conflit
+ Repository -> MySQL : Mettre à jour statut et commit
+ Repository --> Interface : Confirmation
+else Créneau déjà confirmé
+ Repository -> MySQL : Rollback
+ Repository --> Interface : Erreur de conflit
+end
+Interface --> Gestionnaire : Afficher le résultat
+@enduml

@@ -1,0 +1,4 @@
+id;nom;email;role
+1;Ilyass Étudiant;amina@example.org;DEMANDEUR
+2;Youssef Gestionnaire;gestion@example.org;GESTIONNAIRE
+3;Ayman Administrateur;admin@example.org;ADMIN

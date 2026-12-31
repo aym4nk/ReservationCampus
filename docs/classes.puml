@@ -1,0 +1,38 @@
+@startuml
+class Ressource {
+ id : int
+ nom : String
+ type : Type
+ capacite : int
+ localisation : String
+ etat : Etat
+}
+class Utilisateur {
+ id : int
+ nom : String
+ email : String
+ role : Role
+}
+class Reservation {
+ id : int
+ debut : LocalDateTime
+ fin : LocalDateTime
+ motif : String
+ statut : Statut
+}
+class Equipement {
+ id : int
+ designation : String
+ quantite : int
+}
+class Indisponibilite {
+ id : int
+ debut : LocalDateTime
+ fin : LocalDateTime
+ motif : String
+}
+Ressource "1" -- "0..*" Reservation
+Utilisateur "1" -- "0..*" Reservation
+Ressource "1" -- "0..*" Equipement
+Ressource "1" -- "0..*" Indisponibilite
+@enduml

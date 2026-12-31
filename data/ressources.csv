@@ -1,0 +1,4 @@
+id;nom;type;capacite;localisation;etat
+1;Salle Atlas;SALLE;35;Bloc A 101;DISPONIBLE
+2;Laboratoire Réseaux;LABORATOIRE;24;Bloc B 202;DISPONIBLE
+3;Vidéoprojecteur;MATERIEL;1;Magasin A;DISPONIBLE

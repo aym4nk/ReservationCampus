@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor Demandeur
+actor Gestionnaire
+actor Administrateur
+rectangle Campus {
+ usecase "Rechercher une ressource" as R
+ usecase "Soumettre une demande" as S
+ usecase "Modifier sa demande" as M
+ usecase "Annuler une réservation" as A
+ usecase "Approuver ou refuser" as V
+ usecase "Consulter le planning" as P
+ usecase "Gérer ressources et règles" as G
+ usecase "Exporter le planning" as E
+}
+Demandeur --> R
+Demandeur --> S
+Demandeur --> M
+Demandeur --> A
+Demandeur --> P
+Gestionnaire --> V
+Gestionnaire --> A
+Gestionnaire --> P
+Administrateur --> G
+Administrateur --> V
+Administrateur --> P
+P --> E
+@enduml
